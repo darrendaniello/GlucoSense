@@ -1,0 +1,20 @@
+# Ignore heavy datasets and development folders from Vercel Serverless bundle
+raw dataset/
+MedQuAD/
+notebooks/
+chroma_db/
+chatbot/data/
+ai_service/
+
+# Virtual environments & Git
+venv/
+.venv/
+.git/
+.env
+*.csv
+*.zip
+*.xml
+
+# Documentation
+readme.md
+README.md
