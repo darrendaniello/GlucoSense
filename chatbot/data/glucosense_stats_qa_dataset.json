@@ -1,0 +1,54 @@
+[
+  {
+    "question": "What percentage of people in the BRFSS 2015 dataset have diabetes or prediabetes?",
+    "answer": "Out of 253,680 respondents in the BRFSS 2015 survey, 35,346 (13.9%) reported having diabetes or prediabetes, while 218,334 (86.1%) did not."
+  },
+  {
+    "question": "How does high blood pressure relate to diabetes risk in the BRFSS 2015 data?",
+    "answer": "Among respondents reporting high blood pressure, 24.4% had diabetes or prediabetes, compared to 6.0% among those without this factor. This is based on 108,829 respondents with this factor out of 253,680 total."
+  },
+  {
+    "question": "How does high cholesterol relate to diabetes risk in the BRFSS 2015 data?",
+    "answer": "Among respondents reporting high cholesterol, 22.0% had diabetes or prediabetes, compared to 8.0% among those without this factor. This is based on 107,591 respondents with this factor out of 253,680 total."
+  },
+  {
+    "question": "How does being a smoker (100+ cigarettes lifetime) relate to diabetes risk in the BRFSS 2015 data?",
+    "answer": "Among respondents reporting being a smoker (100+ cigarettes lifetime), 16.3% had diabetes or prediabetes, compared to 12.1% among those without this factor. This is based on 112,423 respondents with this factor out of 253,680 total."
+  },
+  {
+    "question": "How does having had a stroke relate to diabetes risk in the BRFSS 2015 data?",
+    "answer": "Among respondents reporting having had a stroke, 31.8% had diabetes or prediabetes, compared to 13.2% among those without this factor. This is based on 10,292 respondents with this factor out of 253,680 total."
+  },
+  {
+    "question": "How does having coronary heart disease or a heart attack relate to diabetes risk in the BRFSS 2015 data?",
+    "answer": "Among respondents reporting having coronary heart disease or a heart attack, 33.0% had diabetes or prediabetes, compared to 12.0% among those without this factor. This is based on 23,893 respondents with this factor out of 253,680 total."
+  },
+  {
+    "question": "How does physical activity in the past 30 days relate to diabetes risk in the BRFSS 2015 data?",
+    "answer": "Among respondents reporting physical activity in the past 30 days, 11.6% had diabetes or prediabetes, compared to 21.1% among those without this factor. This is based on 191,920 respondents with this factor out of 253,680 total."
+  },
+  {
+    "question": "How does heavy alcohol consumption relate to diabetes risk in the BRFSS 2015 data?",
+    "answer": "Among respondents reporting heavy alcohol consumption, 5.8% had diabetes or prediabetes, compared to 14.4% among those without this factor. This is based on 14,256 respondents with this factor out of 253,680 total."
+  },
+  {
+    "question": "How does difficulty walking or climbing stairs relate to diabetes risk in the BRFSS 2015 data?",
+    "answer": "Among respondents reporting difficulty walking or climbing stairs, 30.7% had diabetes or prediabetes, compared to 10.5% among those without this factor. This is based on 42,675 respondents with this factor out of 253,680 total."
+  },
+  {
+    "question": "What is the diabetes prevalence rate by age group in the BRFSS 2015 dataset?",
+    "answer": "Diabetes/prediabetes prevalence by age group: 18-24: 1.4%; 25-29: 1.8%; 30-34: 2.8%; 35-39: 4.5%; 40-44: 6.5%; 45-49: 8.8%; 50-54: 11.7%; 55-59: 13.8%; 60-64: 17.2%; 65-69: 20.4%; 70-74: 21.8%; 75-79: 21.3%; 80+: 18.5%."
+  },
+  {
+    "question": "How does self-reported general health relate to diabetes prevalence?",
+    "answer": "Diabetes/prediabetes prevalence by self-reported general health status: Excellent: 2.5%; Very Good: 7.2%; Good: 17.8%; Fair: 31.0%; Poor: 37.9%."
+  },
+  {
+    "question": "What is the average BMI difference between people with and without diabetes in this dataset?",
+    "answer": "In the BRFSS 2015 dataset, respondents with diabetes or prediabetes had an average BMI of 31.9, compared to 27.8 for respondents without diabetes."
+  },
+  {
+    "question": "Which health indicators are most strongly correlated with diabetes in the BRFSS 2015 dataset?",
+    "answer": "The features most strongly correlated with diabetes/prediabetes status, ranked by Pearson correlation coefficient, are: GenHlth (r=0.294); HighBP (r=0.263); DiffWalk (r=0.218); BMI (r=0.217); HighChol (r=0.200)."
+  }
+]

@@ -12,9 +12,11 @@ Pipeline:
 import os
 import logging
 from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv()
 
 import chromadb
-from sentence_transformers import SentenceTransformer
 
 # Setup logging — untuk debugging, bisa lihat apa yang di-retrieve
 logger = logging.getLogger(__name__)
@@ -26,17 +28,12 @@ _COLLECTION_NAME = 'glucosense_kb'
 _TOP_K = 5  # Jumlah dokumen yang di-retrieve per pertanyaan
 
 # --- Load components sekali saat import ---
-_embedder = None   # lazy — load saat pertama kali dipakai
+JINA_API_KEY = os.getenv('JINA_API_KEY')
 _collection = None
 
 def _init():
     """Lazy initialization — load model & DB saat pertama kali dipanggil."""
-    global _embedder, _collection
-    
-    if _embedder is None:
-        logger.info("Loading embedding model...")
-        _embedder = SentenceTransformer('paraphrase-multilingual-mpnet-base-v2')
-        logger.info("Embedding model loaded")
+    global _collection
     
     if _collection is None:
         logger.info("Connecting to ChromaDB...")
@@ -52,7 +49,25 @@ def retrieve(query: str, top_k: int = _TOP_K) -> list[dict]:
     _init()
     
     # Embed pertanyaan
-    query_embedding = _embedder.encode(query).tolist()
+    import requests as req
+    try:
+        response = req.post(
+            'https://api.jina.ai/v1/embeddings',
+            headers={
+                'Authorization': f'Bearer {JINA_API_KEY}',
+                'Content-Type': 'application/json'
+            },
+            json={
+                'input': [query],
+                'model': 'jina-embeddings-v3'
+            },
+            timeout=30
+        )
+        response.raise_for_status()
+        query_embedding = response.json()['data'][0]['embedding']
+    except Exception as e:
+        logger.error(f"Jina embedding failed: {e}")
+        return []
     
     # Cari di ChromaDB
     results = _collection.query(
@@ -143,7 +158,7 @@ def call_llm(system_prompt: str, user_prompt: str) -> str:
                     "content": user_prompt,
                 }
             ],
-            model="openai/gpt-oss-120b", 
+            model="llama-3.1-70b-versatile", 
             temperature=0.2, # Dibuat rendah (0.2) agar lebih faktual sesuai konteks RAG
         )
         
