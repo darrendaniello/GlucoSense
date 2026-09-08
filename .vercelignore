@@ -4,7 +4,6 @@ MedQuAD/
 notebooks/
 chroma_db/
 chatbot/data/
-ai_service/
 
 # Virtual environments & Git
 venv/
